@@ -33,4 +33,20 @@ class LoadBalancerTest {
 
         assertThrows(IllegalStateException.class, () -> loadBalancer.register("instance-10"));
     }
+
+    @Test
+    void getReturnsARegisteredInstance() {
+        LoadBalancer loadBalancer = new LoadBalancer();
+        loadBalancer.register("instance-1");
+        loadBalancer.register("instance-2");
+
+        assertTrue(loadBalancer.getInstances().contains(loadBalancer.get()));
+    }
+
+    @Test
+    void getOnEmptyBalancerThrows() {
+        LoadBalancer loadBalancer = new LoadBalancer();
+
+        assertThrows(IllegalStateException.class, loadBalancer::get);
+    }
 }
