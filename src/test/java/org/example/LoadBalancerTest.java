@@ -23,4 +23,14 @@ class LoadBalancerTest {
 
         assertThrows(IllegalArgumentException.class, () -> loadBalancer.register("instance-1"));
     }
+
+    @Test
+    void registrationBeyondCapacityIsRejected() {
+        LoadBalancer loadBalancer = new LoadBalancer();
+        for (int i = 0; i < 10; i++) {
+            loadBalancer.register("instance-" + i);
+        }
+
+        assertThrows(IllegalStateException.class, () -> loadBalancer.register("instance-10"));
+    }
 }
