@@ -35,6 +35,12 @@ public class LoadBalancer {
         instances.add(address);
     }
 
+    public synchronized void deregister(String address) {
+        if (!instances.remove(address)) {
+            throw new IllegalArgumentException("Instance not registered: " + address);
+        }
+    }
+
     public List<String> getInstances() {
         return List.copyOf(instances);
     }

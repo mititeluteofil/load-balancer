@@ -2,6 +2,7 @@ package org.example;
 
 import org.junit.jupiter.api.Test;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -48,5 +49,25 @@ class LoadBalancerTest {
         LoadBalancer loadBalancer = new LoadBalancer();
 
         assertThrows(IllegalStateException.class, loadBalancer::get);
+    }
+
+    @Test
+    void deregisteredInstanceIsNeverReturned() {
+        LoadBalancer loadBalancer = new LoadBalancer(new RoundRobinStrategy());
+        loadBalancer.register("instance-1");
+        loadBalancer.register("instance-2");
+
+        loadBalancer.deregister("instance-1");
+
+        for (int i = 0; i < 10; i++) {
+            assertEquals("instance-2", loadBalancer.get());
+        }
+    }
+
+    @Test
+    void deregisterUnknownInstanceThrows() {
+        LoadBalancer loadBalancer = new LoadBalancer();
+
+        assertThrows(IllegalArgumentException.class, () -> loadBalancer.deregister("instance-1"));
     }
 }
