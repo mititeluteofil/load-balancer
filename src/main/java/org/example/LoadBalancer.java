@@ -25,7 +25,7 @@ public class LoadBalancer {
         return strategy.select(instances);
     }
 
-    public void register(String address) {
+    public synchronized void register(String address) {
         if (instances.contains(address)) {
             throw new IllegalArgumentException("Instance already registered: " + address);
         }
